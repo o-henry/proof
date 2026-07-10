@@ -6,7 +6,7 @@ P0 developer preview
 
 ## In progress
 
-- NP-030/NP-031 Safe probe registry and browser probe engine
+- NP-033/NP-044 Network and witness aggregation
 
 ## Completed
 
@@ -18,6 +18,8 @@ P0 developer preview
 - [x] NP-003 Shared error codes, TTL, privacy, visibility, and URL safety policies
 - [x] NP-022 SHA-256 block/content/structure fingerprint engine
 - [x] NP-023 Deterministic diff, citation-anchor tracking, and 22 golden scenarios
+- [x] NP-030 Versioned HTTPS-only service recipe schema and registry validator
+- [x] NP-031 Three-attempt browser probe, redirect/private-target guards, byte cap, and local-only origin fallback
 
 ## Blocked
 
@@ -36,5 +38,7 @@ P0 developer preview
 - `pnpm --filter @nowproof/protocol test`: 19 passed
 - `pnpm --filter @nowproof/source-fingerprint test`: 9 passed
 - `pnpm --filter @nowproof/source-diff test`: 23 passed
+- `pnpm --filter @nowproof/probe-engine test`: 23 passed
+- `pnpm validate:registries`: 1 service recipe passed
 - `pnpm typecheck`: pass
 - `pnpm build`: pass

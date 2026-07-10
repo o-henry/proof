@@ -17,6 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate:protocol": "tsx scripts/generate-protocol-schema.ts",
+    "generate:registry-schemas": "tsx scripts/generate-registry-schemas.ts",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
