@@ -1,0 +1,71 @@
+# Architecture decision records
+
+## ADR-001: TypeBox is the protocol schema source of truth
+
+- Status: accepted
+- Date: 2026-07-11
+
+`@sinclair/typebox` schemas are the single runtime and static source. Fastify consumes the same immutable JSON Schema objects that browser packages validate. Exported protocol JSON Schema is generated from those objects and checked for drift. Zod and parallel handwritten interfaces are not introduced.
+
+## ADR-002: The P0 real adapter targets ChatGPT conservatively
+
+- Status: accepted with runtime-risk note
+- Date: 2026-07-11
+
+The required synthetic adapter remains the blocking test target. A real adapter recognizes `chatgpt.com` conversation articles and external citation anchors using isolated semantic selectors. Selector failure disables NowProof for that answer without modifying the host page. Live-site behavior is not claimed unless a signed-in smoke test is actually performed.
+
+## ADR-003: Citation permissions are optional and requested per origin
+
+- Status: accepted
+- Date: 2026-07-11
+
+Installation requests only storage, offscreen, active-tab, and supported-surface access. Public citation origins are requested from a user gesture during watch creation. Denial leaves the extension usable and marks the source unavailable for background recheck.
+
+## ADR-004: Local source text retention is bounded
+
+- Status: accepted
+- Date: 2026-07-11
+
+The local vault keeps a baseline and the five most recent snapshots per source. Unchanged snapshots collapse to metadata; changed block text is retained up to 30 days. A 100 MiB soft limit evicts oldest unchanged metadata first. Conversation text is never retained; an answer excerpt remains opt-in and defaults off.
+
+## ADR-005: P0 geofence verification is client-only
+
+- Status: accepted
+- Date: 2026-07-11
+
+The browser computes the distance and accuracy-circle overlap. Exact coordinates are neither sent nor persisted. The server stores an accuracy bucket and a clearly weak client attestation. The UI does not call this strong verification.
+
+## ADR-006: P0 deployment is portable Docker Compose
+
+- Status: accepted
+- Date: 2026-07-11
+
+The PWA, API, and PostgreSQL run without a managed-cloud requirement. Redis, queues, and microservices are deferred until observed load requires them.
+
+## ADR-007: Apache-2.0 is the repository license
+
+- Status: accepted
+- Date: 2026-07-11
+
+One permissive license with an explicit patent grant covers P0 code. Registry/dataset licensing will require a later documented legal review before non-synthetic data is accepted.
+
+## ADR-008: P0 has zero product analytics
+
+- Status: accepted
+- Date: 2026-07-11
+
+No analytics SDK, beacon, or hidden usage event exists. Functional opt-in observation sharing is separate from future product telemetry.
+
+## ADR-009: In-memory storage is test/demo only
+
+- Status: accepted
+- Date: 2026-07-11
+
+API tests and an explicitly labelled fixture demo may inject an in-memory repository. A production process without `DATABASE_URL` exits rather than silently accepting non-durable observations.
+
+## ADR-010: PWA caching is static-asset only
+
+- Status: accepted
+- Date: 2026-07-11
+
+The service worker may precache versioned application assets. Observation, service-status, registry, and witness API responses use network-only behavior and are not cached by the service worker.
