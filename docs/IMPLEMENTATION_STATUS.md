@@ -6,7 +6,7 @@ P0 developer preview
 
 ## In progress
 
-- NP-002 Observation protocol and shared policy
+- NP-022/NP-023 Source fingerprint and deterministic diff
 
 ## Completed
 
@@ -14,6 +14,8 @@ P0 developer preview
 - [x] ADR-001 through ADR-010 recorded
 - [x] Architecture, design, and security contracts recorded
 - [x] NP-001 Monorepo bootstrap, runtime/tool pins, CI, and OSS policy baseline
+- [x] NP-002 Observation Protocol runtime schema and exported JSON Schema
+- [x] NP-003 Shared error codes, TTL, privacy, visibility, and URL safety policies
 
 ## Blocked
 
@@ -28,6 +30,6 @@ P0 developer preview
 
 - `pnpm format:check`: pass
 - `pnpm lint`: pass
-- `pnpm typecheck`: pass (no implementation projects yet)
-- `pnpm test`: pass (no implementation projects yet)
-- `pnpm build`: pass (no implementation projects yet)
+- `pnpm --filter @nowproof/protocol typecheck`: pass
+- `pnpm --filter @nowproof/protocol test`: 19 passed
+- `pnpm --filter @nowproof/protocol build`: pass

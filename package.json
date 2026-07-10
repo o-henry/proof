@@ -16,6 +16,7 @@
     "dev": "pnpm --parallel --filter @nowproof/api --filter @nowproof/web dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "generate:protocol": "tsx scripts/generate-protocol-schema.ts",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
