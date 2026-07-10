@@ -18,7 +18,7 @@
     "build": "tsc -p tsconfig.build.json",
     "clean": "rimraf dist coverage",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -b tsconfig.build.json --pretty false && tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@sinclair/typebox": "0.34.49"

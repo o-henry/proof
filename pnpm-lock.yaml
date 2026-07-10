@@ -52,6 +52,29 @@ importers:
         specifier: 6.1.2
         version: 6.1.2
 
+  packages/source-diff:
+    dependencies:
+      '@nowproof/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      '@nowproof/source-fingerprint':
+        specifier: workspace:*
+        version: link:../source-fingerprint
+    devDependencies:
+      rimraf:
+        specifier: 6.1.2
+        version: 6.1.2
+
+  packages/source-fingerprint:
+    dependencies:
+      '@nowproof/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+    devDependencies:
+      rimraf:
+        specifier: 6.1.2
+        version: 6.1.2
+
 packages:
 
   '@axe-core/playwright@4.12.1':

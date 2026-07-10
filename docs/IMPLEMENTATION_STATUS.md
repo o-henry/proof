@@ -6,7 +6,7 @@ P0 developer preview
 
 ## In progress
 
-- NP-022/NP-023 Source fingerprint and deterministic diff
+- NP-030/NP-031 Safe probe registry and browser probe engine
 
 ## Completed
 
@@ -16,6 +16,8 @@ P0 developer preview
 - [x] NP-001 Monorepo bootstrap, runtime/tool pins, CI, and OSS policy baseline
 - [x] NP-002 Observation Protocol runtime schema and exported JSON Schema
 - [x] NP-003 Shared error codes, TTL, privacy, visibility, and URL safety policies
+- [x] NP-022 SHA-256 block/content/structure fingerprint engine
+- [x] NP-023 Deterministic diff, citation-anchor tracking, and 22 golden scenarios
 
 ## Blocked
 
@@ -32,4 +34,7 @@ P0 developer preview
 - `pnpm lint`: pass
 - `pnpm --filter @nowproof/protocol typecheck`: pass
 - `pnpm --filter @nowproof/protocol test`: 19 passed
-- `pnpm --filter @nowproof/protocol build`: pass
+- `pnpm --filter @nowproof/source-fingerprint test`: 9 passed
+- `pnpm --filter @nowproof/source-diff test`: 23 passed
+- `pnpm typecheck`: pass
+- `pnpm build`: pass
