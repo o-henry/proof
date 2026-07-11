@@ -32,9 +32,14 @@ export function registerStatusRoutes(
   server: FastifyInstance,
   dependencies: StatusRouteDependencies,
 ): void {
+  const rateLimit = {
+    max: dependencies.config.rateLimitMax,
+    timeWindow: dependencies.config.rateLimitWindow,
+  };
   server.get<{ Params: ServiceParams }>(
     '/v1/services/:slug/status',
     {
+      config: { rateLimit },
       schema: {
         params: ServiceParamsSchema,
         response: { 200: ServiceStatusResponseSchema, 404: ErrorEnvelopeSchema },
@@ -55,12 +60,6 @@ export function registerStatusRoutes(
         minGlobalObservers: dependencies.config.networkMinGlobalObservers,
         minGlobalAsns: dependencies.config.networkMinGlobalAsns,
       });
-      await dependencies.repository.saveSnapshot({
-        subjectId,
-        snapshot,
-        computedAt: snapshot.computedAt,
-        validUntil: snapshot.validUntil,
-      });
       return {
         service: {
           slug: service.slug,
@@ -75,6 +74,7 @@ export function registerStatusRoutes(
   server.get<{ Params: AssetParams }>(
     '/v1/assets/:assetId/status',
     {
+      config: { rateLimit },
       schema: {
         params: AssetParamsSchema,
         response: { 200: AssetStatusResponseSchema, 404: ErrorEnvelopeSchema },
@@ -89,12 +89,6 @@ export function registerStatusRoutes(
       const records = await dependencies.repository.listLiveObservations(asset.id, now);
       const observations = records.flatMap(toWitnessObservation);
       const witness = aggregateWitnessStatus(observations, now);
-      await dependencies.repository.saveSnapshot({
-        subjectId: asset.id,
-        snapshot: witness,
-        computedAt: now.toISOString(),
-        validUntil: witness.validUntil ?? now.toISOString(),
-      });
       return {
         asset: {
           id: asset.id,

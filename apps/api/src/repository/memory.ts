@@ -81,6 +81,20 @@ export class InMemoryObservationRepository implements ObservationRepository {
     );
   }
 
+  public pruneObservations(before: Date): Promise<number> {
+    const cutoffMs = before.getTime();
+    let deleted = 0;
+    for (const [observationId, record] of this.#observations) {
+      if (Date.parse(record.receivedAt) >= cutoffMs) continue;
+      this.#observations.delete(observationId);
+      if (this.#observationIdByIdempotencyKey.get(record.idempotencyKey) === observationId) {
+        this.#observationIdByIdempotencyKey.delete(record.idempotencyKey);
+      }
+      deleted += 1;
+    }
+    return Promise.resolve(deleted);
+  }
+
   public retractObservation(
     observationId: string,
     deleteTokenHash: `sha256:${string}`,

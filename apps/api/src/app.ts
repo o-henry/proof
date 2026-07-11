@@ -45,6 +45,9 @@ export async function buildApp(options: BuildAppOptions = {}) {
   try {
     await repository.ping();
     await repository.syncRegistries(registries);
+    await repository.pruneObservations(
+      retentionCutoff(clock(), config.rawObservationRetentionDays),
+    );
   } catch (error) {
     await repository.close();
     throw error;
@@ -111,7 +114,15 @@ export async function buildApp(options: BuildAppOptions = {}) {
       'request complete',
     );
   });
-  server.addHook('onClose', async () => repository.close());
+  const stopRetentionSweeps = startRetentionSweeps(server, {
+    repository,
+    clock,
+    retentionDays: config.rawObservationRetentionDays,
+  });
+  server.addHook('onClose', async () => {
+    await stopRetentionSweeps();
+    await repository.close();
+  });
 
   installErrorHandlers(server);
   registerHealthRoutes(server, { repository, clock });
@@ -120,6 +131,56 @@ export async function buildApp(options: BuildAppOptions = {}) {
   registerStatusRoutes(server, { repository, registries, config, clock });
 
   return server;
+}
+
+interface RetentionSweepDependencies {
+  readonly repository: ObservationRepository;
+  readonly clock: () => Date;
+  readonly retentionDays: number;
+}
+
+const RETENTION_SWEEP_INTERVAL_MS = 6 * 60 * 60 * 1_000;
+
+function retentionCutoff(now: Date, retentionDays: number): Date {
+  return new Date(now.getTime() - retentionDays * 24 * 60 * 60 * 1_000);
+}
+
+function startRetentionSweeps(
+  server: FastifyInstance,
+  dependencies: RetentionSweepDependencies,
+): () => Promise<void> {
+  let stopped = false;
+  let inFlight: Promise<void> | undefined;
+  const run = async (): Promise<void> => {
+    try {
+      const deletedObservations = await dependencies.repository.pruneObservations(
+        retentionCutoff(dependencies.clock(), dependencies.retentionDays),
+      );
+      if (!stopped && deletedObservations > 0) {
+        server.log.info({ deletedObservations }, 'observation retention sweep complete');
+      }
+    } catch (error) {
+      if (!stopped) {
+        server.log.error(
+          { errorName: error instanceof Error ? error.name : 'UnknownError' },
+          'observation retention sweep failed',
+        );
+      }
+    }
+  };
+  const timer = setInterval(() => {
+    if (inFlight !== undefined) return;
+    inFlight = run().finally(() => {
+      inFlight = undefined;
+    });
+  }, RETENTION_SWEEP_INTERVAL_MS);
+  timer.unref();
+
+  return async () => {
+    stopped = true;
+    clearInterval(timer);
+    await inFlight;
+  };
 }
 
 function createRepository(config: ApiConfig): ObservationRepository {

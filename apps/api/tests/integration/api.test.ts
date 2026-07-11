@@ -131,6 +131,23 @@ describe('NowProof API', () => {
     ).toMatchObject({ status: 'insufficient_evidence', independentObservers: 1 });
   });
 
+  it('prunes raw observations after the configured retention window', async () => {
+    const context = await createTestApp({ logger: false });
+    app = context.app;
+    const observation = networkObservation('retention-01');
+    expect((await ingestNetwork(app, observation)).statusCode).toBe(201);
+
+    const deleted = await context.repository.pruneObservations(
+      new Date('2026-08-11T04:00:00.001Z'),
+    );
+    expect(deleted).toBe(1);
+    expect(context.repository.inspectStoredObservations()).toHaveLength(0);
+
+    // Pruning also releases the idempotency index so an accepted retry is not
+    // permanently blocked after the retained record has been deleted.
+    expect((await ingestNetwork(app, observation)).statusCode).toBe(201);
+  });
+
   it('deduplicates witnesses, corroborates independent reports, exposes conflict, and expires', async () => {
     ({ app } = await createTestApp({ logger: false }));
     const first = witnessObservation('w1', 'working', 'same-installation-epoch-0001');

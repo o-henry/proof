@@ -1,4 +1,4 @@
-import { and, eq, gt, isNull, lte, or } from 'drizzle-orm';
+import { and, eq, gt, isNull, lt, lte, or } from 'drizzle-orm';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 
@@ -212,6 +212,14 @@ export class PostgresObservationRepository implements ObservationRepository {
         ),
       );
     return rows.map(rowToStoredObservation);
+  }
+
+  public async pruneObservations(before: Date): Promise<number> {
+    const deleted = await this.#database
+      .delete(schema.observations)
+      .where(lt(schema.observations.receivedAt, before.toISOString()))
+      .returning({ id: schema.observations.id });
+    return deleted.length;
   }
 
   public async retractObservation(

@@ -56,6 +56,7 @@ export interface ObservationRepository {
   insertObservation(input: ObservationInsert): Promise<ObservationInsertResult>;
   getObservation(observationId: string): Promise<StoredObservation | undefined>;
   listLiveObservations(subjectId: string, now: Date): Promise<readonly StoredObservation[]>;
+  pruneObservations(before: Date): Promise<number>;
   retractObservation(
     observationId: string,
     deleteTokenHash: `sha256:${string}`,
