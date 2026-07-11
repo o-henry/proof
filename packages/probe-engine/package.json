@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@nowproof/protocol": "workspace:*",
-    "@sinclair/typebox": "0.34.49"
+    "@sinclair/typebox": "0.34.51"
   },
   "devDependencies": {
     "rimraf": "6.1.2"
