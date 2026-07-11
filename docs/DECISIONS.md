@@ -19,14 +19,14 @@ The required synthetic adapter remains the blocking test target. A real adapter 
 - Status: accepted
 - Date: 2026-07-11
 
-Installation requests only storage, offscreen, active-tab, and supported-surface access. Public citation origins are requested from a user gesture during watch creation. Denial leaves the extension usable and marks the source unavailable for background recheck.
+Installation requests only `offscreen` plus access to the supported ChatGPT surface. The manifest declares broad HTTPS access only under `optional_host_permissions`; runtime requests are narrowed to the exact cited origin. Because Chrome requires `permissions.request()` to run directly within a user gesture, the answer anchor opens a dedicated extension page that lists the exact domains and invokes the request synchronously from its visible button. Denial performs no source request and leaves the extension usable.
 
 ## ADR-004: Local source text retention is bounded
 
 - Status: accepted
 - Date: 2026-07-11
 
-The local vault keeps a baseline and the five most recent snapshots per source. Unchanged snapshots collapse to metadata; changed block text is retained up to 30 days. A 100 MiB soft limit evicts oldest unchanged metadata first. Conversation text is never retained; an answer excerpt remains opt-in and defaults off.
+The local vault keeps a full baseline and the five most recent records per source. Exactly unchanged records collapse to hashes and metadata; comparisons continue from the latest full snapshot. Changed block text is retained up to 30 days. A 100 MiB soft limit evicts oldest unchanged metadata first. Conversation text and answer excerpts are never retained in P0.
 
 ## ADR-005: P0 geofence verification is client-only
 

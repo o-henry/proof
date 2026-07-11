@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "NowProof",
+  "version": "0.1.0",
+  "description": "Recheck cited public sources locally without uploading conversation text.",
+  "minimum_chrome_version": "121",
+  "permissions": ["offscreen"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NowProof"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

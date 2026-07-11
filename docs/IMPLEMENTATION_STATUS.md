@@ -6,7 +6,7 @@ P0 developer preview
 
 ## In progress
 
-- NP-010 Chrome MV3 extension shell and synthetic AI surface
+- Integration hardening, repository-wide security review, deployment assets, and final README
 
 ## Completed
 
@@ -30,6 +30,14 @@ P0 developer preview
 - [x] NP-051 Client-only geofence, exact payload preview, default-off sharing, and witness submission
 - [x] NP-052 IndexedDB settings/deletion receipts, safe export, ID rotation, local deletion, and retraction
 - [x] NP-053 Static-only PWA service worker, strict production CSP, and 390px/1440px responsive layouts
+- [x] NP-010 MV3 service worker, content script, popup, offscreen document, and strict extension CSP
+- [x] NP-011 Adapter interface, dynamic synthetic fixture, isolated anchor, and duplicate prevention
+- [x] NP-012 Conservative ChatGPT citation adapter with fixture coverage and fail-quiet selector handling
+- [x] NP-013 Typed extension IndexedDB vault, bounded retention, metadata compaction, persistence, and deletion
+- [x] NP-014 Per-origin optional host onboarding in a dedicated user-gesture permission page
+- [x] NP-020 Credential-free bounded fetch coordinator with HTTPS/private-target/redirect/concurrency guards
+- [x] NP-021 Detached offscreen HTML/plain-text extraction with active-element removal and bounded blocks
+- [x] NP-024 Keyboard-accessible Source Watch baseline, recheck, diff summary, time, and disclaimer UI
 
 ## Blocked
 
@@ -40,6 +48,8 @@ P0 developer preview
 - “NowProof” name availability has not been verified.
 - P0 is a developer preview, not a production availability or safety service.
 - Docker and `psql` are not installed in the current environment, so the PostgreSQL smoke suite is committed for CI but was skipped locally. In-memory API integration coverage passed; no local PostgreSQL pass is claimed.
+- The ChatGPT adapter is covered by semantic DOM fixtures but has not been tested against a signed-in live ChatGPT session; current-site compatibility is not claimed.
+- Browser code rejects private hostnames and literal private IPs, but cannot independently prove the DNS resolution of a public hostname before fetch. Source requests remain user-selected, exact-origin permissioned, client-side, credential-free, and bounded.
 
 ## Last verification
 
@@ -53,9 +63,15 @@ P0 developer preview
 - `pnpm --filter @nowproof/aggregation test`: 22 passed
 - `pnpm --filter @nowproof/api test`: 14 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
 - `pnpm --filter @nowproof/web test`: 7 passed
+- `pnpm --filter @nowproof/extension test`: 33 passed across adapters, extraction, fetch policy, permissions, retention, deletion, and UI
+- `pnpm test`: 150 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
 - `pnpm test:e2e`: 2 Chromium flows passed, including axe serious/critical violations = 0
-- Production web bundle: 237.36 kB JavaScript / 74.74 kB gzip; no development runtime in the artifact
+- Production web bundle: 237.47 kB JavaScript / 74.79 kB gzip; no development runtime in the artifact
+- Extension bundles: service worker 74.5 kB, content script 68.2 kB, fixture script 67.5 kB, permissions 3.9 kB, popup 3.3 kB, offscreen extractor 1.8 kB
 - Manual Chromium: 1440px and 390px checked, horizontal overflow false, clean production console, opt-in off POST count 0, opt-in on POST count 1, retraction passed
+- Manual Chrome for Testing: unpacked MV3 load passed; installed access is only `offscreen` plus `https://chatgpt.com/*`; public citation access was absent before consent, narrowed to `https://example.com/*`, and produced one local baseline
+- Manual extension local-vault check: no raw answer/excerpt field, unchanged records stored with zero blocks, baseline remained full, and two-step deletion left 0 watches / 0 snapshots
+- Manual extension UI: desktop, 390px, 384px popup, and permission page had no horizontal overflow; inspected extension pages had 0 console errors/warnings
 - `pnpm validate:registries`: 1 service recipe, 1 witness schema, and 5 physical assets passed
 - `pnpm typecheck`: pass
 - `pnpm build`: pass

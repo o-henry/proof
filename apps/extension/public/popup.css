@@ -1,0 +1,195 @@
+:root {
+  color: #17212b;
+  background: #f7f8f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 384px;
+  min-height: 480px;
+  margin: 0;
+  background: #f7f8f5;
+}
+
+button {
+  font: inherit;
+}
+
+.popup-shell {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dce1dc;
+}
+
+.wordmark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #17212b;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+h2 {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.masthead p,
+.privacy-note p,
+.empty-state,
+.watch-meta {
+  color: #56616b;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.count {
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6e9e4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  text-align: center;
+}
+
+.watch-list {
+  border-top: 1px solid #dce1dc;
+}
+
+.watch-row {
+  display: grid;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid #dce1dc;
+}
+
+.watch-title {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watch-topline {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.watch-delete {
+  flex: 0 0 auto;
+  padding: 2px 0;
+  border: 0;
+  color: #68736b;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.watch-delete:hover {
+  color: #a0332e;
+}
+
+.watch-delete:focus-visible {
+  outline: 3px solid #315cca;
+  outline-offset: 3px;
+}
+
+.watch-status {
+  color: #285d4b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.watch-status[data-tone='changed'] {
+  color: #315cca;
+}
+
+.watch-status[data-tone='warning'] {
+  color: #916100;
+}
+
+.watch-status[data-tone='neutral'] {
+  color: #56616b;
+}
+
+.privacy-note {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid #dce1dc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.secondary-action {
+  min-height: 44px;
+  border: 1px solid #aeb7b0;
+  border-radius: 8px;
+  color: #17212b;
+  background: transparent;
+  cursor: pointer;
+}
+
+.secondary-action:hover {
+  border-color: #17212b;
+}
+
+.secondary-action:active {
+  background: #e6e9e4;
+}
+
+.secondary-action:focus-visible {
+  outline: 3px solid #315cca;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

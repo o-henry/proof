@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NowProof</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="masthead">
+        <span class="wordmark" aria-hidden="true">NP</span>
+        <div>
+          <h1>NowProof</h1>
+          <p>출처 변경을 기기 안에서 다시 확인합니다.</p>
+        </div>
+      </header>
+
+      <section aria-labelledby="watch-heading">
+        <div class="section-heading">
+          <h2 id="watch-heading">Source Watch</h2>
+          <output id="watch-count" class="count">0</output>
+        </div>
+        <div id="watch-list" class="watch-list" aria-live="polite"></div>
+      </section>
+
+      <section class="privacy-note" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">기본값은 로컬</h2>
+        <p>대화문과 출처 원문은 서버로 보내지 않습니다. 외부 출처 접근은 도메인별로 묻습니다.</p>
+      </section>
+
+      <button id="open-fixture" class="secondary-action" type="button">합성 데모 열기</button>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

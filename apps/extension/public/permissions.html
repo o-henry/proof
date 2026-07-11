@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NowProof 출처 권한</title>
+    <link rel="stylesheet" href="permissions.css" />
+  </head>
+  <body>
+    <main class="permission-shell">
+      <header>
+        <span class="wordmark" aria-hidden="true">NP</span>
+        <div>
+          <p class="eyebrow">SOURCE ACCESS</p>
+          <h1>확인할 출처를 선택적으로 허용</h1>
+        </div>
+      </header>
+
+      <p class="intro">
+        아래 도메인에서 인용된 공개 문서만 이 기기에서 읽습니다. 쿠키와 로그인 정보는 보내지 않으며,
+        대화문과 원문은 NowProof 서버로 전송하지 않습니다.
+      </p>
+
+      <section aria-labelledby="domain-heading">
+        <div class="section-heading">
+          <h2 id="domain-heading">요청할 도메인</h2>
+          <output id="domain-count" class="count">—</output>
+        </div>
+        <ul id="domain-list" class="domain-list"></ul>
+      </section>
+
+      <section aria-labelledby="source-heading">
+        <h2 id="source-heading">답변에 표시된 출처</h2>
+        <ul id="source-list" class="source-list"></ul>
+      </section>
+
+      <div class="notice">
+        <strong>허용 전에는 요청하지 않습니다.</strong>
+        <span>언제든 Chrome 확장 프로그램 설정에서 도메인 권한을 철회할 수 있습니다.</span>
+      </div>
+
+      <button id="grant" class="primary-action" type="button" disabled>도메인 접근 허용</button>
+      <p id="status" class="status" role="status" aria-live="polite">권한 정보를 불러오는 중…</p>
+    </main>
+    <script src="permissions.js"></script>
+  </body>
+</html>

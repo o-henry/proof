@@ -1,0 +1,25 @@
+{
+  "name": "@nowproof/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "clean": "rimraf dist coverage",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@nowproof/protocol": "workspace:*",
+    "@nowproof/source-diff": "workspace:*",
+    "@nowproof/source-fingerprint": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.2.2",
+    "@types/jsdom": "28.0.3",
+    "esbuild": "0.28.1",
+    "fake-indexeddb": "6.2.5",
+    "jsdom": "29.1.1",
+    "rimraf": "6.1.2"
+  }
+}
