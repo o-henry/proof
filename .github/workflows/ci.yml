@@ -100,6 +100,7 @@ jobs:
           node-version: 24.18.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @nowproof/api... build
       - run: pnpm --filter @nowproof/api db:migrate
       - run: pnpm --filter @nowproof/api db:seed
       - run: pnpm --filter @nowproof/api test:postgres
