@@ -111,3 +111,20 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
       - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
+
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NOWPROOF_HTTP_PORT: 18080
+      PUBLIC_ORIGIN: http://localhost:18080
+      POSTGRES_PASSWORD: nowproof_ci_only
+      DATABASE_URL: postgresql://nowproof:nowproof_ci_only@db:5432/nowproof
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - run: docker compose config --quiet
+      - run: docker compose up --build --detach --wait --wait-timeout 120
+      - run: curl --fail --silent --show-error http://127.0.0.1:18080/readyz
+      - run: curl --fail --silent --show-error http://127.0.0.1:18080/v1/registry/services
+      - if: always()
+        run: docker compose down --volumes --remove-orphans

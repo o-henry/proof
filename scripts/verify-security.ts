@@ -122,8 +122,10 @@ check(actionLines.length > 0, 'CI must use at least one action');
 for (const line of actionLines) {
   const match = /uses:\s+([^@\s]+)@([^\s#]+)/u.exec(line);
   check(match !== null, `CI action line is malformed: ${line.trim()}`);
-  if (match !== null && !match[1].startsWith('./')) {
-    check(/^[a-f0-9]{40}$/u.test(match[2]), `CI action is not pinned to a commit SHA: ${match[1]}`);
+  const action = match?.[1];
+  const reference = match?.[2];
+  if (action !== undefined && reference !== undefined && !action.startsWith('./')) {
+    check(/^[a-f0-9]{40}$/u.test(reference), `CI action is not pinned to a commit SHA: ${action}`);
   }
 }
 check(workflow.includes('contents: read'), 'CI default token permissions must remain read-only');
@@ -146,6 +148,47 @@ if (isRecord(packageDocument)) {
   );
 }
 await read('pnpm-lock.yaml');
+
+const compose = await read('compose.yaml');
+const apiService = compose.slice(compose.indexOf('\n  api:'), compose.indexOf('\n  web:'));
+const webService = compose.slice(compose.indexOf('\n  web:'), compose.indexOf('\nvolumes:'));
+check(!compose.includes(':latest'), 'container images must not use the latest tag');
+check(
+  compose.includes('${DATABASE_URL:?Set DATABASE_URL'),
+  'Compose must fail closed when DATABASE_URL is missing',
+);
+check(!apiService.includes('\n    ports:'), 'the API service must not publish a host port');
+check(apiService.includes('read_only: true'), 'the API root filesystem must be read-only');
+check(
+  webService.includes('127.0.0.1:${NOWPROOF_HTTP_PORT:-8080}:8080'),
+  'the default web port must bind to loopback only',
+);
+check(compose.includes('internal: true'), 'the API/database network must remain internal');
+
+const apiDockerfile = await read('infra/docker/api.Dockerfile');
+const webDockerfile = await read('infra/docker/web.Dockerfile');
+check(
+  apiDockerfile.includes('FROM node:24.18.0-bookworm-slim'),
+  'API container Node.js version must remain exact',
+);
+check(apiDockerfile.includes('\nUSER node\n'), 'API runtime container must use the node user');
+check(webDockerfile.includes('\nUSER nginx\n'), 'web runtime container must use the nginx user');
+const nginx = await read('infra/docker/nginx.conf');
+check(nginx.includes('access_log off;'), 'reverse proxy access logs must remain disabled');
+check(
+  nginx.includes('proxy_set_header X-Forwarded-For $remote_addr;') &&
+    !nginx.includes('$proxy_add_x_forwarded_for'),
+  'reverse proxy must replace, not append, the untrusted forwarded IP chain',
+);
+check(
+  nginx.includes('proxy_set_header Authorization "";') &&
+    nginx.includes('proxy_set_header Cookie "";'),
+  'reverse proxy must strip browser credentials before API forwarding',
+);
+check(
+  nginx.includes("frame-ancestors 'none'") && nginx.includes('X-Content-Type-Options "nosniff"'),
+  'reverse proxy security response headers are incomplete',
+);
 
 if (failures.length > 0) {
   throw new Error(`Security verification failed:\n- ${failures.join('\n- ')}`);

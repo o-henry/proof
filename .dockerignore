@@ -1,0 +1,15 @@
+.git
+.github
+.agents
+.codex
+**/.DS_Store
+**/coverage
+**/dist
+**/node_modules
+artifacts
+output
+playwright-report
+test-results
+.env
+.env.*
+*.log

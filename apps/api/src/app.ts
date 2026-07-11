@@ -66,7 +66,7 @@ export async function buildApp(options: BuildAppOptions = {}) {
     disableRequestLogging: true,
     logger:
       options.logger === false ? false : createSafeLoggerOptions(config, options.loggerDestination),
-    trustProxy: false,
+    trustProxy: config.trustProxyHops === 0 ? false : config.trustProxyHops,
   });
 
   await server.register(helmet, {

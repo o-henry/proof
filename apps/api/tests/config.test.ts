@@ -27,4 +27,12 @@ describe('API configuration', () => {
       'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
     );
   });
+
+  it('trusts no proxy by default and bounds an explicit proxy hop count', () => {
+    expect(loadConfig({ NODE_ENV: 'test' }).trustProxyHops).toBe(0);
+    expect(loadConfig({ NODE_ENV: 'test', TRUST_PROXY_HOPS: '1' }).trustProxyHops).toBe(1);
+    expect(() => loadConfig({ NODE_ENV: 'test', TRUST_PROXY_HOPS: '4' })).toThrow(
+      'TRUST_PROXY_HOPS',
+    );
+  });
 });

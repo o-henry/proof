@@ -57,4 +57,15 @@ export default tseslint.config(
       },
     },
   },
+  {
+    files: ['infra/docker/**/*.mjs'],
+    ...tseslint.configs.disableTypeChecked,
+    languageOptions: {
+      globals: {
+        AbortSignal: 'readonly',
+        fetch: 'readonly',
+        process: 'readonly',
+      },
+    },
+  },
 );

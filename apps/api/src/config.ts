@@ -9,6 +9,7 @@ export interface ApiConfig {
   readonly corsAllowedOrigins: ReadonlySet<string>;
   readonly observationMaxBodyBytes: number;
   readonly logLevel: ApiLogLevel;
+  readonly trustProxyHops: number;
   readonly enableDemoFixtures: boolean;
   readonly networkLiveWindowSeconds: number;
   readonly networkMinRegionalObservers: number;
@@ -52,6 +53,7 @@ export function loadConfig(
       'OBSERVATION_MAX_BODY_BYTES',
     ),
     logLevel: parseLogLevel(environment.LOG_LEVEL),
+    trustProxyHops: parseInteger(environment.TRUST_PROXY_HOPS, 0, 0, 3, 'TRUST_PROXY_HOPS'),
     enableDemoFixtures: parseBoolean(environment.ENABLE_DEMO_FIXTURES, false),
     networkLiveWindowSeconds: parseInteger(
       environment.NETWORK_LIVE_WINDOW_SECONDS,
