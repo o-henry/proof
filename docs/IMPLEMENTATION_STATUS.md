@@ -6,7 +6,7 @@ P0 developer preview
 
 ## In progress
 
-- NP-050 Responsive PWA shell and local-first witness flow
+- NP-010 Chrome MV3 extension shell and synthetic AI surface
 
 ## Completed
 
@@ -26,6 +26,10 @@ P0 developer preview
 - [x] NP-032 Fastify observation API, strict CORS/security headers, idempotency, and retraction
 - [x] NP-041 PostgreSQL/Drizzle repository, checksum migrations, registry seed, and CI smoke suite
 - [x] NP-043 Five explicitly synthetic assets and the structured elevator witness registry
+- [x] NP-050 Responsive Korean/English PWA evidence ledger and network/witness views
+- [x] NP-051 Client-only geofence, exact payload preview, default-off sharing, and witness submission
+- [x] NP-052 IndexedDB settings/deletion receipts, safe export, ID rotation, local deletion, and retraction
+- [x] NP-053 Static-only PWA service worker, strict production CSP, and 390px/1440px responsive layouts
 
 ## Blocked
 
@@ -48,6 +52,10 @@ P0 developer preview
 - `pnpm --filter @nowproof/probe-engine test`: 23 passed
 - `pnpm --filter @nowproof/aggregation test`: 22 passed
 - `pnpm --filter @nowproof/api test`: 14 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
+- `pnpm --filter @nowproof/web test`: 7 passed
+- `pnpm test:e2e`: 2 Chromium flows passed, including axe serious/critical violations = 0
+- Production web bundle: 237.36 kB JavaScript / 74.74 kB gzip; no development runtime in the artifact
+- Manual Chromium: 1440px and 390px checked, horizontal overflow false, clean production console, opt-in off POST count 0, opt-in on POST count 1, retraction passed
 - `pnpm validate:registries`: 1 service recipe, 1 witness schema, and 5 physical assets passed
 - `pnpm typecheck`: pass
 - `pnpm build`: pass

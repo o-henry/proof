@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">NowProof observation mark</title>
+  <rect width="512" height="512" rx="96" fill="#17233c"/>
+  <path d="M128 142h256v56H128zm0 86h174v56H128zm0 86h256v56H128z" fill="#f4f3ef"/>
+  <circle cx="354" cy="256" r="48" fill="#73c6a6"/>
+</svg>

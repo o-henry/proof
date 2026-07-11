@@ -83,3 +83,17 @@ Shared observations require a random installation-epoch ID and client nonce for 
 - Date: 2026-07-11
 
 The public API reports `insufficient_evidence` until minimum observer, ASN, and geographic-diversity gates pass. A single failure can never become a public outage-like conclusion. Even after the gates pass, the API labels the result as observed evidence and never as an official availability determination.
+
+## ADR-013: Deletion capability is persisted before an observation request
+
+- Status: accepted
+- Date: 2026-07-11
+
+The web client writes the observation ID and raw deletion token to its local IndexedDB receipt store before sending a shared request. If the request succeeds, the receipt becomes `accepted`; if the response is lost, it remains `unknown` rather than being discarded. Normal export excludes both deletion tokens and installation IDs. This prevents a network ambiguity from silently removing the user's only retraction capability.
+
+## ADR-014: Development and production CSPs are generated separately
+
+- Status: accepted
+- Date: 2026-07-11
+
+Vite development requires inline style injection and WebSocket connectivity, while the production artifact does not. An HTML transform emits a development-only allowance for those two needs. Production permits external same-origin scripts and styles only, adds only the configured HTTPS or local API origin to `connect-src`, and rejects credential-bearing, path-bearing, or insecure remote API configuration. Hosting still supplies `frame-ancestors` and other response-only headers.

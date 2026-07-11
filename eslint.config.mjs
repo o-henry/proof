@@ -36,4 +36,25 @@ export default tseslint.config(
     files: ['**/*.config.{js,mjs,ts}', 'eslint.config.mjs'],
     ...tseslint.configs.disableTypeChecked,
   },
+  {
+    files: ['apps/*/public/**/*.js'],
+    ...tseslint.configs.disableTypeChecked,
+    languageOptions: {
+      globals: {
+        URL: 'readonly',
+        caches: 'readonly',
+        fetch: 'readonly',
+        self: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['apps/*/scripts/**/*.{js,mjs}'],
+    ...tseslint.configs.disableTypeChecked,
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+      },
+    },
+  },
 );
