@@ -6,7 +6,7 @@ P0 developer preview
 
 ## In progress
 
-- NP-033/NP-044 Network and witness aggregation
+- NP-032 Minimal observation API and persistent repository
 
 ## Completed
 
@@ -20,6 +20,8 @@ P0 developer preview
 - [x] NP-023 Deterministic diff, citation-anchor tracking, and 22 golden scenarios
 - [x] NP-030 Versioned HTTPS-only service recipe schema and registry validator
 - [x] NP-031 Three-attempt browser probe, redirect/private-target guards, byte cap, and local-only origin fallback
+- [x] NP-033 Recency-weighted network scopes with Beta posterior and diversity gates
+- [x] NP-044 Witness independence, corroboration, conflict, official lane, and expiry
 
 ## Blocked
 
@@ -39,6 +41,7 @@ P0 developer preview
 - `pnpm --filter @nowproof/source-fingerprint test`: 9 passed
 - `pnpm --filter @nowproof/source-diff test`: 23 passed
 - `pnpm --filter @nowproof/probe-engine test`: 23 passed
+- `pnpm --filter @nowproof/aggregation test`: 19 passed
 - `pnpm validate:registries`: 1 service recipe passed
 - `pnpm typecheck`: pass
 - `pnpm build`: pass
