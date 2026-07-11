@@ -107,8 +107,8 @@ export const PrivacyDescriptorSchema = Type.Object(
     containsPageContent: Type.Literal(false),
     containsExactIp: Type.Literal(false),
     containsExactLocation: Type.Literal(false),
-    containsFreeText: Type.Boolean(),
-    containsMedia: Type.Boolean(),
+    containsFreeText: Type.Literal(false),
+    containsMedia: Type.Literal(false),
     redactionsApplied: Type.Array(Type.String({ minLength: 1, maxLength: 80 }), {
       maxItems: 32,
       uniqueItems: true,

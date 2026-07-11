@@ -25,7 +25,9 @@
     "test:e2e": "playwright test",
     "validate:registries": "tsx scripts/validate-registries.ts",
     "verify:privacy": "tsx scripts/verify-privacy.ts",
-    "verify": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm validate:registries && pnpm verify:privacy && pnpm build"
+    "verify:security": "tsx scripts/verify-security.ts",
+    "release:manifest": "tsx scripts/generate-release-manifest.ts",
+    "verify": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm validate:registries && pnpm verify:privacy && pnpm verify:security && pnpm build && pnpm release:manifest"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.12.1",

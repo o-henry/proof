@@ -185,8 +185,8 @@ function privacyDescriptor(redactionsApplied = ['response_body_discarded']) {
     containsPageContent: false as const,
     containsExactIp: false as const,
     containsExactLocation: false as const,
-    containsFreeText: false,
-    containsMedia: false,
+    containsFreeText: false as const,
+    containsMedia: false as const,
     redactionsApplied,
   };
 }

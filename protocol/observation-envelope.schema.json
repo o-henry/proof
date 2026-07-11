@@ -393,9 +393,11 @@
               "type": "boolean"
             },
             "containsFreeText": {
+              "const": false,
               "type": "boolean"
             },
             "containsMedia": {
+              "const": false,
               "type": "boolean"
             },
             "redactionsApplied": {
@@ -835,9 +837,11 @@
               "type": "boolean"
             },
             "containsFreeText": {
+              "const": false,
               "type": "boolean"
             },
             "containsMedia": {
+              "const": false,
               "type": "boolean"
             },
             "redactionsApplied": {
@@ -1216,9 +1220,11 @@
               "type": "boolean"
             },
             "containsFreeText": {
+              "const": false,
               "type": "boolean"
             },
             "containsMedia": {
+              "const": false,
               "type": "boolean"
             },
             "redactionsApplied": {
