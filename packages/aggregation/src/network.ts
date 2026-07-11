@@ -84,6 +84,22 @@ export interface NetworkStatusSnapshot {
   readonly disclaimer: 'Observed network signals, not a definitive outage determination.';
 }
 
+export interface PublicNetworkEvidenceSnapshot {
+  readonly status: 'observed_normal' | 'elevated_failure' | 'insufficient_evidence';
+  readonly computedAt: string;
+  readonly validUntil: string;
+  readonly independentObservers: number;
+  readonly failureEstimate: number;
+  readonly coverage: {
+    readonly asnCount: number;
+    readonly regionCount: number;
+    readonly countryCount: number;
+  };
+  readonly agreement: 'high' | 'medium' | 'low' | 'unknown';
+  readonly algorithmVersion: 'network-v1';
+  readonly disclaimer: 'Observed network signals, not a definitive outage determination.';
+}
+
 export function recencyWeight(ageSeconds: number, tauSeconds = 120): number {
   if (ageSeconds < 0 || tauSeconds <= 0) return 0;
   return Math.exp(-ageSeconds / tauSeconds);
@@ -141,6 +157,57 @@ export function aggregateNetworkStatus(
       otherNetworks: otherAggregate,
       global: globalAggregate,
     },
+    disclaimer: 'Observed network signals, not a definitive outage determination.',
+  };
+}
+
+/**
+ * Produces a public, location-independent summary. It intentionally does not
+ * answer whether a particular user's connection works and fails closed to
+ * `insufficient_evidence` until both sample size and network diversity gates
+ * are met.
+ */
+export function aggregatePublicNetworkEvidence(
+  observations: readonly NetworkAggregateObservation[],
+  now: Date,
+  overrides: Partial<NetworkAggregationConfig> = {},
+): PublicNetworkEvidenceSnapshot {
+  const config = { ...DEFAULT_NETWORK_AGGREGATION_CONFIG, ...overrides };
+  const nowMs = now.getTime();
+  const candidates = deduplicateNetworkObservations(
+    observations.filter((observation) => isLiveObservation(observation, nowMs, config)),
+  );
+  const aggregate = aggregateScope(candidates, nowMs, config);
+  const hasDiversity =
+    aggregate.independentObservers >= config.minGlobalObservers &&
+    aggregate.asnCount >= config.minGlobalAsns &&
+    (aggregate.regionCount >= config.minGlobalRegions || aggregate.countryCount >= 2);
+  const status = !hasDiversity
+    ? 'insufficient_evidence'
+    : aggregate.failureEstimate > config.globalFailureThreshold
+      ? 'elevated_failure'
+      : 'observed_normal';
+  const agreement = !hasDiversity
+    ? 'unknown'
+    : Math.abs(aggregate.failureEstimate - 0.5) >= 0.35
+      ? 'high'
+      : Math.abs(aggregate.failureEstimate - 0.5) >= 0.2
+        ? 'medium'
+        : 'low';
+
+  return {
+    status,
+    computedAt: now.toISOString(),
+    validUntil: new Date(nowMs + config.liveWindowSeconds * 1_000).toISOString(),
+    independentObservers: aggregate.independentObservers,
+    failureEstimate: aggregate.failureEstimate,
+    coverage: {
+      asnCount: aggregate.asnCount,
+      regionCount: aggregate.regionCount,
+      countryCount: aggregate.countryCount,
+    },
+    agreement,
+    algorithmVersion: 'network-v1',
     disclaimer: 'Observed network signals, not a definitive outage determination.',
   };
 }

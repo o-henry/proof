@@ -12,6 +12,7 @@ export const errorCodes = [
   'NP_RETRACTION_DENIED',
   'NP_INSUFFICIENT_EVIDENCE',
   'NP_BUILD_REVOKED',
+  'NP_ROUTE_NOT_FOUND',
   'NP_INTERNAL',
 ] as const;
 
@@ -45,6 +46,7 @@ const publicMessages: Readonly<Record<NowProofErrorCode, string>> = {
   NP_RETRACTION_DENIED: 'The observation could not be retracted.',
   NP_INSUFFICIENT_EVIDENCE: 'There is not enough independent evidence.',
   NP_BUILD_REVOKED: 'This client build is no longer accepted.',
+  NP_ROUTE_NOT_FOUND: 'The requested API route was not found.',
   NP_INTERNAL: 'The request could not be completed.',
 };
 

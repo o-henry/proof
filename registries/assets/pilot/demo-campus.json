@@ -1,0 +1,61 @@
+{
+  "registryVersion": "2026-07-11.p0",
+  "pilotId": "synthetic-demo-campus",
+  "synthetic": true,
+  "notice": {
+    "en": "Synthetic developer-preview assets. They do not describe a real facility.",
+    "ko": "개발자 미리보기용 합성 자산이며 실제 시설 상태를 나타내지 않습니다."
+  },
+  "assets": [
+    {
+      "id": "pilot:demo-campus:elevator-a",
+      "schemaId": "accessibility/elevator_status",
+      "displayName": "Demo Elevator A",
+      "parentPlaceName": "Synthetic Demo Campus",
+      "location": { "latitude": 0, "longitude": 0, "geofenceRadiusMeters": 75 },
+      "publicLocationPrecision": "building",
+      "status": "active",
+      "metadata": { "synthetic": true, "floorHint": "North entrance" }
+    },
+    {
+      "id": "pilot:demo-campus:elevator-b",
+      "schemaId": "accessibility/elevator_status",
+      "displayName": "Demo Elevator B",
+      "parentPlaceName": "Synthetic Demo Campus",
+      "location": { "latitude": 0.0003, "longitude": 0, "geofenceRadiusMeters": 75 },
+      "publicLocationPrecision": "building",
+      "status": "active",
+      "metadata": { "synthetic": true, "floorHint": "South entrance" }
+    },
+    {
+      "id": "pilot:demo-campus:elevator-c",
+      "schemaId": "accessibility/elevator_status",
+      "displayName": "Demo Elevator C",
+      "parentPlaceName": "Synthetic Demo Campus",
+      "location": { "latitude": 0, "longitude": 0.0003, "geofenceRadiusMeters": 75 },
+      "publicLocationPrecision": "building",
+      "status": "active",
+      "metadata": { "synthetic": true, "floorHint": "Transit hall" }
+    },
+    {
+      "id": "pilot:demo-campus:elevator-d",
+      "schemaId": "accessibility/elevator_status",
+      "displayName": "Demo Elevator D",
+      "parentPlaceName": "Synthetic Demo Campus",
+      "location": { "latitude": -0.0003, "longitude": 0, "geofenceRadiusMeters": 75 },
+      "publicLocationPrecision": "building",
+      "status": "active",
+      "metadata": { "synthetic": true, "floorHint": "Library wing" }
+    },
+    {
+      "id": "pilot:demo-campus:elevator-e",
+      "schemaId": "accessibility/elevator_status",
+      "displayName": "Demo Elevator E",
+      "parentPlaceName": "Synthetic Demo Campus",
+      "location": { "latitude": 0, "longitude": -0.0003, "geofenceRadiusMeters": 75 },
+      "publicLocationPrecision": "building",
+      "status": "active",
+      "metadata": { "synthetic": true, "floorHint": "Community wing" }
+    }
+  ]
+}

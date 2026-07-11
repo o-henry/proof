@@ -69,3 +69,17 @@ API tests and an explicitly labelled fixture demo may inject an in-memory reposi
 - Date: 2026-07-11
 
 The service worker may precache versioned application assets. Observation, service-status, registry, and witness API responses use network-only behavior and are not cached by the service worker.
+
+## ADR-011: Anonymous client identifiers are transformed before persistence
+
+- Status: accepted
+- Date: 2026-07-11
+
+Shared observations require a random installation-epoch ID and client nonce for duplicate control. The API derives a SHA-256 observer key and a separate SHA-256 idempotency key, then removes both raw client fields before repository insertion. Delete tokens remain client-side; only their SHA-256 digests are accepted at ingest and stored. Database constraints reject payloads that contain either raw field.
+
+## ADR-012: Public network state requires both sample size and network diversity
+
+- Status: accepted
+- Date: 2026-07-11
+
+The public API reports `insufficient_evidence` until minimum observer, ASN, and geographic-diversity gates pass. A single failure can never become a public outage-like conclusion. Even after the gates pass, the API labels the result as observed evidence and never as an official availability determination.

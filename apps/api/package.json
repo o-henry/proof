@@ -1,0 +1,35 @@
+{
+  "name": "@nowproof/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rimraf dist coverage",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "test:integration": "vitest run tests/integration",
+    "test:postgres": "vitest run tests/postgres",
+    "typecheck": "tsc -b tsconfig.build.json --pretty false && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.2.0",
+    "@fastify/helmet": "13.0.2",
+    "@fastify/rate-limit": "11.1.0",
+    "@nowproof/aggregation": "workspace:*",
+    "@nowproof/probe-engine": "workspace:*",
+    "@nowproof/protocol": "workspace:*",
+    "@sinclair/typebox": "0.34.49",
+    "drizzle-orm": "0.45.2",
+    "fastify": "5.9.0",
+    "pg": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.20.0",
+    "rimraf": "6.1.2"
+  }
+}

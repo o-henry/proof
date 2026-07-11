@@ -6,7 +6,7 @@ P0 developer preview
 
 ## In progress
 
-- NP-032 Minimal observation API and persistent repository
+- NP-050 Responsive PWA shell and local-first witness flow
 
 ## Completed
 
@@ -22,6 +22,10 @@ P0 developer preview
 - [x] NP-031 Three-attempt browser probe, redirect/private-target guards, byte cap, and local-only origin fallback
 - [x] NP-033 Recency-weighted network scopes with Beta posterior and diversity gates
 - [x] NP-044 Witness independence, corroboration, conflict, official lane, and expiry
+- [x] NP-034 Public network evidence summary with sample and diversity gates
+- [x] NP-032 Fastify observation API, strict CORS/security headers, idempotency, and retraction
+- [x] NP-041 PostgreSQL/Drizzle repository, checksum migrations, registry seed, and CI smoke suite
+- [x] NP-043 Five explicitly synthetic assets and the structured elevator witness registry
 
 ## Blocked
 
@@ -31,6 +35,7 @@ P0 developer preview
 
 - “NowProof” name availability has not been verified.
 - P0 is a developer preview, not a production availability or safety service.
+- Docker and `psql` are not installed in the current environment, so the PostgreSQL smoke suite is committed for CI but was skipped locally. In-memory API integration coverage passed; no local PostgreSQL pass is claimed.
 
 ## Last verification
 
@@ -41,7 +46,8 @@ P0 developer preview
 - `pnpm --filter @nowproof/source-fingerprint test`: 9 passed
 - `pnpm --filter @nowproof/source-diff test`: 23 passed
 - `pnpm --filter @nowproof/probe-engine test`: 23 passed
-- `pnpm --filter @nowproof/aggregation test`: 19 passed
-- `pnpm validate:registries`: 1 service recipe passed
+- `pnpm --filter @nowproof/aggregation test`: 22 passed
+- `pnpm --filter @nowproof/api test`: 14 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
+- `pnpm validate:registries`: 1 service recipe, 1 witness schema, and 5 physical assets passed
 - `pnpm typecheck`: pass
 - `pnpm build`: pass

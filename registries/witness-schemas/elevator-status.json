@@ -1,0 +1,25 @@
+{
+  "id": "accessibility/elevator_status",
+  "version": "1.0",
+  "displayName": {
+    "en": "Elevator status",
+    "ko": "엘리베이터 상태"
+  },
+  "stateCodes": [
+    {
+      "code": "working",
+      "label": { "en": "Working", "ko": "운행 중" }
+    },
+    {
+      "code": "broken",
+      "label": { "en": "Not working", "ko": "운행 중단" }
+    },
+    {
+      "code": "unable_to_verify",
+      "label": { "en": "Unable to verify", "ko": "확인할 수 없음" }
+    }
+  ],
+  "defaultTtlSeconds": 1800,
+  "allowFreeText": false,
+  "allowMedia": false
+}
