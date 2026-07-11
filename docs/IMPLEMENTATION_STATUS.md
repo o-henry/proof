@@ -2,11 +2,11 @@
 
 ## Current milestone
 
-P0 developer preview implementation complete locally; GitHub publication pending authentication
+P0 developer preview published at `o-henry/proof`
 
 ## In progress
 
-- No implementation item is open. Repository creation and push remain blocked by GitHub CLI authentication.
+- No implementation item is open.
 
 ## Completed
 
@@ -46,13 +46,13 @@ P0 developer preview implementation complete locally; GitHub publication pending
 
 ## Blocked
 
-- GitHub CLI authentication for `o-henry` is currently invalid. This does not block local implementation or atomic commits, but repository creation and push require re-authentication.
+- None.
 
 ## Known limitations
 
 - “NowProof” name availability has not been verified.
 - P0 is a developer preview, not a production availability or safety service.
-- Docker and `psql` are not installed in the current environment, so the PostgreSQL smoke suite is committed for CI but was skipped locally. In-memory API integration coverage passed; no local PostgreSQL pass is claimed.
+- Docker and `psql` are not installed in the local development environment, so no local PostgreSQL/Compose pass is claimed. Both runtime suites passed in GitHub Actions.
 - The ChatGPT adapter is covered by semantic DOM fixtures but has not been tested against a signed-in live ChatGPT session; current-site compatibility is not claimed.
 - Browser code rejects private hostnames and literal private IPs, but cannot independently prove the DNS resolution of a public hostname before fetch. Source requests remain user-selected, exact-origin permissioned, client-side, credential-free, and bounded.
 
@@ -76,7 +76,8 @@ P0 developer preview implementation complete locally; GitHub publication pending
 - `pnpm verify:security`: 120 production files, API/deployment boundaries, and 14 immutable CI action references passed
 - `pnpm audit --audit-level high`: no known vulnerabilities reported
 - Extension release manifest: 17 SHA-256 checksums, no permission additions or removals
-- Compose YAML syntax and production API deploy-package shape: pass; Docker runtime smoke remains CI-only
+- GitHub Actions `main` CI: quality, E2E, PostgreSQL migration/seed/smoke, and Docker Compose build/readiness jobs passed
+- Compose YAML syntax and production API deploy-package shape: local static checks passed; Docker runtime smoke passed in CI
 - Production web bundle: 237.47 kB JavaScript / 74.79 kB gzip; no development runtime in the artifact
 - Extension bundles: service worker 74.5 kB, content script 68.2 kB, fixture script 67.5 kB, permissions 3.9 kB, popup 3.3 kB, offscreen extractor 1.8 kB
 - Manual Chromium: 1440px and 390px checked, horizontal overflow false, clean production console, opt-in off POST count 0, opt-in on POST count 1, retraction passed

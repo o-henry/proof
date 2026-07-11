@@ -130,4 +130,5 @@ Every shared observation expires. Network conclusions remain `insufficient_evide
 - [x] Privacy and integrity failures are treated separately from availability.
 - [x] Local validation limits are stated.
 - [ ] Product owner has confirmed the P0 deployment assumptions.
-- [ ] External Compose/PostgreSQL CI and signed-in ChatGPT smoke results are available.
+- [x] External Compose/PostgreSQL CI results are available and passed on `main`.
+- [ ] A signed-in live ChatGPT smoke result is available.

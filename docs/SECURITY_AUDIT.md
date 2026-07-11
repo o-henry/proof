@@ -44,7 +44,7 @@ pnpm audit --audit-level high
 docker compose config --quiet
 ```
 
-At this review, format, typecheck, lint, privacy/security static gates, registries, application tests, production builds, release-manifest generation, Playwright, and the dependency audit passed. The audit reported no known vulnerabilities. Docker and `psql` are not installed locally, so the Compose and PostgreSQL runtime suites are assigned to pinned CI jobs; no local pass is claimed.
+At this review, format, typecheck, lint, privacy/security static gates, registries, application tests, production builds, release-manifest generation, Playwright, and the dependency audit passed. The audit reported no known vulnerabilities. Docker and `psql` are not installed locally, so no local runtime pass is claimed; the pinned GitHub Actions PostgreSQL and Compose runtime suites passed on `main`.
 
 ## Review boundaries
 

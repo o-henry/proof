@@ -9,7 +9,7 @@ The supported P0 production profile is Docker Compose: one rootless static web c
 - a DNS name for the exact public origin
 - encrypted storage and a backup location controlled by the operator
 
-Docker and PostgreSQL clients are not available in the development environment that produced this preview. The Compose smoke workflow is committed in CI; until that workflow runs successfully on GitHub, treat the container profile as statically validated but not runtime-confirmed.
+Docker and PostgreSQL clients are not available in the development environment that produced this preview, so no local runtime pass is claimed. The pinned GitHub Actions Compose job successfully built the images, ran migrations and registry seed, reached API readiness, queried the registry through Nginx, and removed the disposable stack.
 
 ## Configure secrets and origin
 

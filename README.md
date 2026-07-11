@@ -170,7 +170,7 @@ P0 has no accounts or credentialed browser session. Do not add authentication co
 - Client geofence and installation IDs are weak anti-spoofing/Sybil signals.
 - Public-hostname DNS resolution cannot be independently proven by browser code before fetch.
 - Extension store signing/revocation, real registries, image scanning/digest pinning, TLS edge, encrypted backup restore, and production monitoring remain external release work.
-- Docker/PostgreSQL are unavailable in the original local environment; pinned CI jobs contain their runtime smoke tests, and no local pass is claimed.
+- Docker/PostgreSQL are unavailable in the original local environment; their pinned GitHub Actions runtime smoke jobs passed, while no local runtime pass is claimed.
 
 Read the complete status ledger before relying on a feature: [IMPLEMENTATION_STATUS.md](./docs/IMPLEMENTATION_STATUS.md).
 
