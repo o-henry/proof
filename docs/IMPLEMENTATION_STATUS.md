@@ -2,16 +2,16 @@
 
 ## Current milestone
 
-P0 developer preview
+P0 developer preview implementation complete locally; GitHub publication pending authentication
 
 ## In progress
 
-- Integration hardening, repository-wide security review, deployment assets, and final README
+- No implementation item is open. Repository creation and push remain blocked by GitHub CLI authentication.
 
 ## Completed
 
 - [x] Product brief and 5,237-line implementation specification reviewed
-- [x] ADR-001 through ADR-010 recorded
+- [x] ADR-001 through ADR-017 recorded
 - [x] Architecture, design, and security contracts recorded
 - [x] NP-001 Monorepo bootstrap, runtime/tool pins, CI, and OSS policy baseline
 - [x] NP-002 Observation Protocol runtime schema and exported JSON Schema
@@ -38,6 +38,11 @@ P0 developer preview
 - [x] NP-020 Credential-free bounded fetch coordinator with HTTPS/private-target/redirect/concurrency guards
 - [x] NP-021 Detached offscreen HTML/plain-text extraction with active-element removal and bounded blocks
 - [x] NP-024 Keyboard-accessible Source Watch baseline, recheck, diff summary, time, and disclaimer UI
+- [x] Side-effect-free rate-limited public status reads and startup/six-hour observation retention
+- [x] Repository-wide privacy/security gates, immutable CI action references, dependency review, and extension release checksums
+- [x] Hardened Docker Compose profile, internal API/database network, non-root app containers, migration bootstrap, and operations runbook
+- [x] Repository-grounded threat model and security review with explicit residual risks and reassessment triggers
+- [x] Comprehensive quick-start, architecture, security, development, deployment, and contribution README
 
 ## Blocked
 
@@ -61,11 +66,17 @@ P0 developer preview
 - `pnpm --filter @nowproof/source-diff test`: 23 passed
 - `pnpm --filter @nowproof/probe-engine test`: 23 passed
 - `pnpm --filter @nowproof/aggregation test`: 22 passed
-- `pnpm --filter @nowproof/api test`: 14 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
+- `pnpm --filter @nowproof/api test`: 16 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
 - `pnpm --filter @nowproof/web test`: 7 passed
 - `pnpm --filter @nowproof/extension test`: 33 passed across adapters, extraction, fetch policy, permissions, retention, deletion, and UI
-- `pnpm test`: 150 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
+- `pnpm test`: 152 passed, PostgreSQL smoke 1 skipped without `DATABASE_URL`
 - `pnpm test:e2e`: 2 Chromium flows passed, including axe serious/critical violations = 0
+- `pnpm verify`: pass, including format, typecheck, lint, tests, registries, privacy/security gates, production build, and release manifest
+- `pnpm verify:privacy`: 6 forbidden data classes plus storage stripping, extension permission, and PWA cache checks passed
+- `pnpm verify:security`: 120 production files, API/deployment boundaries, and 14 immutable CI action references passed
+- `pnpm audit --audit-level high`: no known vulnerabilities reported
+- Extension release manifest: 17 SHA-256 checksums, no permission additions or removals
+- Compose YAML syntax and production API deploy-package shape: pass; Docker runtime smoke remains CI-only
 - Production web bundle: 237.47 kB JavaScript / 74.79 kB gzip; no development runtime in the artifact
 - Extension bundles: service worker 74.5 kB, content script 68.2 kB, fixture script 67.5 kB, permissions 3.9 kB, popup 3.3 kB, offscreen extractor 1.8 kB
 - Manual Chromium: 1440px and 390px checked, horizontal overflow false, clean production console, opt-in off POST count 0, opt-in on POST count 1, retraction passed

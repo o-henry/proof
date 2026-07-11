@@ -97,3 +97,24 @@ The web client writes the observation ID and raw deletion token to its local Ind
 - Date: 2026-07-11
 
 Vite development requires inline style injection and WebSocket connectivity, while the production artifact does not. An HTML transform emits a development-only allowance for those two needs. Production permits external same-origin scripts and styles only, adds only the configured HTTPS or local API origin to `connect-src`, and rejects credential-bearing, path-bearing, or insecure remote API configuration. Hosting still supplies `frame-ancestors` and other response-only headers.
+
+## ADR-015: Public status reads are side-effect-free in P0
+
+- Status: accepted
+- Date: 2026-07-11
+
+Service and asset status routes compute from currently live observations and do not persist a snapshot during `GET`. This avoids anonymous read-to-write amplification and makes retry/cache behavior easier to reason about. Materialized snapshots may be introduced later through a bounded background job with explicit invalidation and abuse controls, not as a side effect of a public read.
+
+## ADR-016: Raw observation retention is enforced by the API
+
+- Status: accepted
+- Date: 2026-07-11
+
+The repository deletes observations older than the configured receipt-time retention at startup and every six hours. Production supports 1–90 days and the Compose profile uses 30. Retention failure during startup fails closed; a periodic failure is reported with an error class only and retried on the next interval. Operator backups require a matching expiry policy.
+
+## ADR-017: Proxy trust is an explicit topology setting
+
+- Status: accepted
+- Date: 2026-07-11
+
+The API trusts zero proxy hops by default and accepts a bounded hop count only through configuration. The Compose profile exposes only Nginx, trusts exactly one hop, replaces the incoming forwarded-for chain with the connection address, strips cookies and authorization, and disables proxy access logs. Changing or bypassing this topology requires a threat-model update.
