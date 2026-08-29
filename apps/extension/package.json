@@ -15,7 +15,7 @@
     "@nowproof/source-fingerprint": "workspace:*"
   },
   "devDependencies": {
-    "@types/chrome": "0.2.2",
+    "@types/chrome": "0.2.7",
     "@types/jsdom": "28.0.3",
     "esbuild": "0.28.1",
     "fake-indexeddb": "6.2.5",
