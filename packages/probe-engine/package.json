@@ -25,6 +25,6 @@
     "@sinclair/typebox": "0.34.49"
   },
   "devDependencies": {
-    "rimraf": "6.1.2"
+    "rimraf": "6.1.3"
   }
 }
